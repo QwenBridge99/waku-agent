@@ -175,3 +175,20 @@ others. See [hosted/LICENSE](hosted/LICENSE). `waku/`, the harness itself and
 everything PyPI ships, is MIT. The Waku name, mark and design system belong to
 AutoManus Technologies, Inc. and are not MIT — see [LICENSE-BRAND](LICENSE-BRAND). Built by [@ShenSeanChen](https://github.com/ShenSeanChen)
 ([YouTube](https://www.youtube.com/@SeanAIStories) · [X](https://x.com/ShenSeanChen)).
+
+
+## Environments
+
+waku-agent operates three environments.
+
+| Env | Purpose | Deploy | Data | URL |
+|-----|---------|--------|------|-----|
+| **dev** | Day-to-day dev | On every push | Fresh seed data | dev.waku-agent.example.com |
+| **staging** | Pre-prod verification | On merge to main | Production copy (anonymized) | staging.waku-agent.example.com |
+| **production** | Live service | On tagged release | Real | waku-agent.example.com |
+
+### Promotion Flow
+`dev → staging` (auto on merge) → manual approval → `production` (on tag)
+
+### Secrets Management
+All secrets in environment variables — never hardcoded. Rotate quarterly via Vault.
