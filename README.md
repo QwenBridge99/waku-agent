@@ -192,3 +192,22 @@ waku-agent operates three environments.
 
 ### Secrets Management
 All secrets in environment variables — never hardcoded. Rotate quarterly via Vault.
+
+
+## Configuration
+
+waku-agent uses environment variables or a `.env` file for configuration.
+
+### Required
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DATABASE_URL` | JDBC connection string | `jdbc:sqlite:waku-agent.db` |
+| `LOG_LEVEL` | Logging level | `INFO` |
+
+### Optional
+| Variable | Description |
+|----------|-------------|
+| `CACHE_TTL` | Cache lifetime in seconds |
+| `FEATURE_NEW_UI` | Enable experimental UI |
+
+Copy `.env.example` to `.env` and edit accordingly.
